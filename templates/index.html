@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        h2 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px;
+            transition: all 0.3s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 40px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .alert {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .alert-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .alert-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+        .result-box {
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .result-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .info-text {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        /* Custom styles for the About boxes in the modal */
+        .about-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .about-box h5 {
+            color: #764ba2;
+            font-weight: bold;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="d-flex justify-content-center align-items-center mb-4">
+        <h2 class="text-center m-0">Customer Churn Prediction System</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary ms-3" data-bs-toggle="modal" data-bs-target="#aboutModal">
+            About
+        </button>
+    </div>
+
+    <form action="/predict" method="post">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Customer ID</label>
+                <input type="text" class="form-control" name="customerID" required placeholder="e.g., 7590-VHVEG">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Gender</label>
+                <select class="form-select" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Senior Citizen</label>
+                <input type="number" class="form-control" name="SeniorCitizen" required min="0" max="1" placeholder="0 or 1">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Partner</label>
+                <select class="form-select" name="Partner" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Dependents</label>
+                <select class="form-select" name="Dependents" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Tenure (months)</label>
+                <input type="number" class="form-control" name="tenure" required min="0" placeholder="e.g., 12">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Phone Service</label>
+                <select class="form-select" name="PhoneService" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Multiple Lines</label>
+                <select class="form-select" name="MultipleLines" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No phone service">No phone service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Internet Service</label>
+                <select class="form-select" name="InternetService" required>
+                    <option value="">Select</option>
+                    <option value="DSL">DSL</option>
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Online Security</label>
+                <select class="form-select" name="OnlineSecurity" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Online Backup</label>
+                <select class="form-select" name="OnlineBackup" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Device Protection</label>
+                <select class="form-select" name="DeviceProtection" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Tech Support</label>
+                <select class="form-select" name="TechSupport" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Streaming TV</label>
+                <select class="form-select" name="StreamingTV" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Streaming Movies</label>
+                <select class="form-select" name="StreamingMovies" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Contract</label>
+                <select class="form-select" name="Contract" required>
+                    <option value="">Select</option>
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Paperless Billing</label>
+                <select class="form-select" name="PaperlessBilling" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select" name="PaymentMethod" required>
+                    <option value="">Select</option>
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Monthly Charges</label>
+                <input type="number" step="0.01" class="form-control" name="MonthlyCharges" required min="0" placeholder="e.g., 29.85">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Total Charges</label>
+                <input type="number" step="0.01" class="form-control" name="TotalCharges" required min="0" placeholder="e.g., 29.85">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">SIM Provider</label>
+                <select class="form-select" name="sim" required>
+                    <option value="">Select</option>
+                    <option value="Jio">Jio</option>
+                    <option value="Airtel">Airtel</option>
+                    <option value="Vi">Vi</option>
+                    <option value="BSNL">BSNL</option>
+                </select>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary">Predict Churn</button>
+        </div>
+    </form>
+
+    {% if error_message %}
+    <div class="alert alert-danger mt-4 result-box">
+        <h4 class="mb-3">Error</h4>
+        <div class="info-text">{{ error_message }}</div>
+    </div>
+    {% endif %}
+
+    {% if prediction_text %}
+    <div class="alert {% if prediction_display == 'STAY' %}alert-success{% else %}alert-danger{% endif %} mt-4 result-box">
+        <h4 class="mb-3">Prediction Result</h4>
+        <div class="result-text">Customer ID: <strong>{{ customer_id }}</strong></div>
+        <div class="result-text" style="font-size: 32px; margin: 20px 0;">
+            Prediction: <strong>{{ prediction_display }}</strong>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.3); margin: 20px 0;">
+        {% if data_source %}
+        <div class="info-text"><strong>Data Source:</strong> {{ data_source }}</div>
+        {% endif %}
+        {% if model_name %}
+        <div class="info-text"><strong>Model Used:</strong> {{ model_name }}</div>
+        {% endif %}
+        {% if accuracy %}
+        <div class="info-text"><strong>Model Accuracy:</strong> {{ "%.2f"|format(accuracy*100) }}%</div>
+        {% endif %}
+        {% if probability %}
+        <div class="info-text"><strong>Prediction Confidence:</strong> {{ "%.2f"|format(probability*100) }}%</div>
+        {% endif %}
+        <div class="info-text" style="margin-top: 15px; font-size: 14px; opacity: 0.9;">
+            <em>{{ prediction_text }}</em>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="aboutModalLabel">About This Project and Author</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+                <div class="about-box">
+                    <h5> 1: About the Project - Customer Churn Prediction System</h5>
+                    <p>The Customer Churn Prediction System is a machine learning–based application designed to help telecom companies identify customers likely to leave (churn) or stay.</p>
+                    <p>It analyzes customer demographics, account information, and service usage details to predict churn probability and guide business decisions.</p>
+                    <h6>How It Works:</h6>
+                    <ul>
+                        <li>Enter customer details such as gender, tenure, contract type, internet service, and monthly charges.</li>
+                        <li>Click the Predict Churn button.</li>
+                        <li>Instantly view the prediction result, confidence score, and recommendations.</li>
+                    </ul>
+                    <p>The model leverages supervised machine learning algorithms like Random Forest and Logistic Regression to achieve high accuracy and provide reliable insights.</p>
+                </div>
+                
+                <div class="about-box">
+                    <h5> 2: About the Author – Nagalakshmi Ragolu</h5>
+                    <p>I’m Nagalakshmi Ragolu, a Data Science Expert passionate about solving real-world business problems using technology.</p>
+                    <h6>Core Expertise:</h6>
+                    <ul>
+                        <li>Machine Learning & Deep Learning</li>
+                        <li>Python Programming</li>
+                        <li>Data Visualization (Tableau & Power BI)</li>
+                        <li>Feature Engineering & Predictive Analytics</li>
+                    </ul>
+                    <p>I specialize in transforming complex datasets into actionable insights and building smart analytical tools for decision-making. My goal is to make machine learning approachable through interactive and practical solutions like this churn prediction project.</p>
+                    <p>Portfolio:<a href="https://nagalakshmiragolu.github.io/design-delights/" target="_blank">https://nagalakshmiragolu.github.io/design-delights/</a></p>
+                </div>
+
+                <div class="about-box">
+                    <h5> 3: References and Credits</h5>
+                    <p>This project is inspired by open-source data science initiatives focusing on Telecom Customer Churn Analysis and predictive modeling.</p>
+                    <h6>Primary Reference Repository:</h6>
+                    <p>Telecommunications Customer Attrition Dashboard by Margaret Sant<br>
+                    🔗 <a href="https://github.com/santma/Telecommunications-Customer-Attrition-Dashboard" target="_blank">https://github.com/santma/Telecommunications-Customer-Attrition-Dashboard</a></p>
+                    <p>This reference helped shape the visual and analytical components of this project, particularly in dashboard layout and predictive workflow design.</p>
+                    <h6>Acknowledgement:</h6>
+                    <p>Heartfelt gratitude to open-source contributors, data providers, and educators who made this project possible. Their continuous efforts in data transparency and knowledge sharing empower learners and professionals worldwide.</p>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

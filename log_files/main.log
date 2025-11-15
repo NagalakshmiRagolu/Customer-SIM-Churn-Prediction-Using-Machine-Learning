@@ -1,0 +1,391 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+2025-11-05 12:58:14,960 - INFO - STOCK_MARKET instance initialized.
+2025-11-05 12:58:14,996 - INFO - Data Loaded Successfully: (7043, 22)
+2025-11-05 12:58:14,996 - INFO - Data info logged.
+2025-11-05 12:58:15,006 - INFO - Integer columns: ['SeniorCitizen', 'tenure', 'sim']
+2025-11-05 12:58:15,006 - INFO - Float columns: ['MonthlyCharges', 'TotalCharges']
+2025-11-05 12:58:15,006 - INFO - Object columns: ['customerID', 'gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'Churn']
+2025-11-05 12:58:15,052 - INFO - Starting Cardinality Analysis...
+2025-11-05 12:58:15,072 - INFO - Cardinality Analysis Summary:
+2025-11-05 12:58:15,088 - INFO - 
+         Column Name Data Type  Unique Values  Missing Values  Unique Ratio (%)   Cardinality Level Possible ID Column
+0         customerID    object           7043               0            100.00    High Cardinality                Yes
+19      TotalCharges   float64           6530              11             92.72    High Cardinality                 No
+18    MonthlyCharges   float64           1585               0             22.50  Medium Cardinality                 No
+5             tenure     int64             73               0              1.04     Low Cardinality                 No
+17     PaymentMethod    object              4               0              0.06     Low Cardinality                 No
+21               sim     int64              4               0              0.06     Low Cardinality                 No
+14   StreamingMovies    object              3               0              0.04     Low Cardinality                 No
+13       StreamingTV    object              3               0              0.04     Low Cardinality                 No
+11  DeviceProtection    object              3               0              0.04     Low Cardinality                 No
+12       TechSupport    object              3               0              0.04     Low Cardinality                 No
+7      MultipleLines    object              3               0              0.04     Low Cardinality                 No
+8    InternetService    object              3               0              0.04     Low Cardinality                 No
+9     OnlineSecurity    object              3               0              0.04     Low Cardinality                 No
+10      OnlineBackup    object              3               0              0.04     Low Cardinality                 No
+15          Contract    object              3               0              0.04     Low Cardinality                 No
+3            Partner    object              2               0              0.03     Low Cardinality                 No
+2      SeniorCitizen     int64              2               0              0.03     Low Cardinality                 No
+1             gender    object              2               0              0.03     Low Cardinality                 No
+4         Dependents    object              2               0              0.03     Low Cardinality                 No
+6       PhoneService    object              2               0              0.03     Low Cardinality                 No
+16  PaperlessBilling    object              2               0              0.03     Low Cardinality                 No
+20             Churn    object              2               0              0.03     Low Cardinality                 No
+2025-11-05 12:58:24,871 - INFO - Bar plot saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Cardinality_Ratio_Per_Feature.jpeg
+2025-11-05 12:58:26,297 - INFO - Pie chart saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Proportion_of_Cardinality_Levels.jpeg
+2025-11-05 12:58:28,738 - INFO - Heatmap saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Heatmap_of_Cardinality_Ratios.jpeg
+2025-11-05 12:58:28,739 - INFO - High Cardinality Columns (2): ['customerID', 'TotalCharges']
+2025-11-05 12:58:28,740 - INFO - Medium Cardinality Columns (1): ['MonthlyCharges']
+2025-11-05 12:58:28,740 - INFO - Low Cardinality Columns (19): ['tenure', 'PaymentMethod', 'sim', 'StreamingMovies', 'StreamingTV', 'DeviceProtection', 'TechSupport', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'Contract', 'Partner', 'SeniorCitizen', 'gender', 'Dependents', 'PhoneService', 'PaperlessBilling', 'Churn']
+2025-11-05 12:58:28,740 - INFO - Cardinality Analysis Completed Successfully.
+2025-11-05 12:58:33,137 - INFO - Split done: X_train (5634, 21), X_test (1409, 21)
+2025-11-05 12:58:33,166 - INFO - Missing value feature engineering done.
+2025-11-05 12:58:33,237 - INFO - Encoding completed.
+2025-11-05 12:58:33,289 - INFO - Variable transformations applied. New X_train shape: (5634, 134)
+2025-11-05 12:58:33,346 - INFO - Outlier report: {'SeniorCitizen': 906, 'tenure': 0, 'Contract': 0, 'MonthlyCharges': 0, 'TotalCharges': 0, 'sim': 0, 'TotalCharges_FE_median': 0, 'TotalCharges_FE_mean': 0, 'TotalCharges_FE_random': 0, 'gender_Male': 0, 'Partner_Yes': 0, 'Dependents_Yes': 0, 'PhoneService_Yes': 552, 'MultipleLines_No phone service': 552, 'MultipleLines_Yes': 0, 'InternetService_Fiber optic': 0, 'InternetService_No': 1214, 'OnlineSecurity_No internet service': 1214, 'OnlineSecurity_Yes': 0, 'OnlineBackup_No internet service': 1214, 'OnlineBackup_Yes': 0, 'DeviceProtection_No internet service': 1214, 'DeviceProtection_Yes': 0, 'TechSupport_No internet service': 1214, 'TechSupport_Yes': 0, 'StreamingTV_No internet service': 1214, 'StreamingTV_Yes': 0, 'StreamingMovies_No internet service': 1214, 'StreamingMovies_Yes': 0, 'PaperlessBilling_Yes': 0, 'PaymentMethod_Credit card (automatic)': 1227, 'PaymentMethod_Electronic check': 0, 'PaymentMethod_Mailed check': 1282}
+2025-11-05 12:58:35,292 - INFO - Saved outliers_before.png
+2025-11-05 12:58:35,396 - INFO - Outliers capped by quantiles.
+2025-11-05 12:58:38,727 - INFO - Saved outliers_after.png
+2025-11-05 12:58:38,727 - INFO - Starting Filter Techniques for Feature Selection.
+2025-11-05 12:58:38,746 - INFO - Filter Techniques Completed Successfully
+2025-11-05 12:58:38,749 - INFO - T-Test value: 972.1270465547466
+2025-11-05 12:58:38,749 - INFO - F-Test value: 1.4843908412710738
+2025-11-05 12:58:38,755 - INFO - Chi-Square value: 732.309589667794
+2025-11-05 12:58:38,756 - INFO - ANOVA F-statistic: 888020.1501115889
+2025-11-05 12:58:39,287 - INFO - Mutual Information Scores:
+                  Feature  Mutual_Information
+0                  tenure            0.835111
+1          MonthlyCharges            0.024220
+2            TotalCharges            0.431992
+3                     sim            0.000970
+4  TotalCharges_FE_median            0.417038
+5    TotalCharges_FE_mean            0.426535
+6  TotalCharges_FE_random            0.414456
+7             gender_Male            0.002137
+8             Partner_Yes            0.086098
+2025-11-05 12:58:39,287 - INFO - All Statistical Tests completed.
+2025-11-05 12:58:41,934 - INFO - Saved t_test_distribution.png
+2025-11-05 12:58:44,414 - INFO - Saved f_test_comparison.png
+2025-11-05 12:58:47,584 - INFO - Saved chi2_contingency.png
+2025-11-05 12:58:50,052 - INFO - Saved anova_groups.png
+2025-11-05 12:58:52,649 - INFO - Saved mutual_info.png
+2025-11-05 12:58:52,653 - INFO - Training_data shape : (5634, 11)
+2025-11-05 12:58:52,653 - INFO - Testing_data shape : (1409, 11)
+2025-11-05 12:58:52,653 - INFO - Before Balancing
+2025-11-05 12:58:52,739 - INFO - After Balancing
+2025-11-05 12:58:52,739 - INFO - Before Scaling
+2025-11-05 12:58:52,759 - INFO - Feature scaling completed.
+2025-11-05 12:58:52,763 - INFO - Starting model training process...
+2025-11-05 12:58:52,971 - INFO - Training KNN ...
+2025-11-05 12:58:53,207 - INFO - KNN -> Accuracy: 0.1760 | AUC: n/a
+2025-11-05 12:58:53,207 - INFO - Training NaiveBayes ...
+2025-11-05 12:58:53,233 - INFO - NaiveBayes -> Accuracy: 0.1718 | AUC: n/a
+2025-11-05 12:58:53,233 - INFO - Training LogisticRegression ...
+2025-11-05 12:58:55,144 - INFO - LogisticRegression -> Accuracy: 0.2307 | AUC: n/a
+2025-11-05 12:58:55,144 - INFO - Training DecisionTree ...
+2025-11-05 12:58:55,179 - INFO - DecisionTree -> Accuracy: 0.2143 | AUC: n/a
+2025-11-05 12:58:55,179 - INFO - Training RandomForest ...
+2025-11-05 12:58:57,467 - INFO - RandomForest -> Accuracy: 0.2193 | AUC: n/a
+2025-11-05 12:58:57,467 - INFO - Training AdaBoost ...
+2025-11-05 12:58:59,821 - INFO - AdaBoost -> Accuracy: 0.0880 | AUC: n/a
+2025-11-05 12:58:59,823 - INFO - Training GradientBoosting ...
+2025-11-05 13:00:07,839 - INFO - GradientBoosting -> Accuracy: 0.2385 | AUC: n/a
+2025-11-05 13:00:07,839 - INFO - Training SVM ...
+2025-11-05 13:35:07,313 - INFO - SVM -> Accuracy: 0.2200 | AUC: n/a
+2025-11-05 13:35:07,313 - INFO - Training XGBoost ...
+2025-11-05 13:35:18,454 - INFO - XGBoost -> Accuracy: 0.2179 | AUC: n/a
+2025-11-05 13:35:18,454 - INFO - All models trained successfully.
+2025-11-05 13:35:18,454 - INFO - Selecting the best model...
+2025-11-05 13:35:18,457 - INFO - Best model: GradientBoosting | AUC: 0.0000 | Accuracy: 0.2385
+2025-11-05 13:35:18,588 - INFO - Test Accuracy: 0.2385
+2025-11-05 13:35:18,588 - INFO - Test AUC: N/A
+2025-11-05 13:35:18,588 - INFO - Confusion Matrix:
+[[118   5   0  13   0   0   0  26   0   0   0   0   0   0   0   0   0   0
+    7   0   0   0   0  33   0]
+ [ 21   6   0  11   0   0   0   9   0   0   0   0   0   0   0   0   0   0
+    6   0   0   0   0  11   0]
+ [ 19   9   5   8   5   1   0   3   0   0   0   0   0   0   0   0   0   0
+    5   0   0   0   0   3   0]
+ [ 13   2   3   7   9   4   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [ 12   0   0  10  20   7   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [ 11   0   0   6  21  11   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [  0   0   0   0   0   0  30   0   0   0   0   0   0   0   0   0   0   0
+    0   0   0   0   0   0   0]
+ [ 39   4   1   6   0   0   0  17   0   0   0   0   0   0   0   0   0   0
+    8   0   0   0   0  24   0]
+ [  0   0   0   0   0   0   0   0  16   0   2   3   3   1   1   2   0   0
+    0   0   0   4   0   0   4]
+ [  0   0   0   0   0   0   0   0   0   5   6   7   2   2   3   5   0   1
+    0   1   0   3   3   0   7]
+ [  0   0   0   0   0   0   0   0   0   2   1   4   3   2   5   0   0   0
+    0   0   0   2   0   0  13]
+ [  0   0   0   0   0   0   0   0   0   5   5   7   8   1   1   2   0   0
+    0   0   0   3   0   0   8]
+ [  0   0   0   0   0   0   0   0   0   2   2   4   1   2   0   0   0   0
+    0   1   0   0   1   0   6]
+ [  0   0   0   0   0   0   0   0   0   3  14   3   3   4   0   0   0   0
+    0   0   0   1   3   0   9]
+ [  0   0   0   0   0   0   0   0   0   6   5   4   3   1   1   2   0   0
+    0   1   0   4   2   0  11]
+ [  0   0   0   0   0   0   0   0   0   4   2   5   9   3   1   5   1   0
+    0   0   0   4   4   0  16]
+ [  0   0   0   0   0   0   0   0   0   4   3   5   4   3   0   3   0   0
+    0   1   0   3   4   0  15]
+ [  0   0   0   0   0   0   0   0   1   3   3   1   0   2   1   1   0   0
+    0   0   0   1   3   0  13]
+ [ 25   5   0   6   0   0   0   9   0   0   0   0   0   0   0   0   0   0
+    9   0   0   0   0   7   0]
+ [  0   0   0   0   0   0   0   0   0   1   2   0   4   1   0   2   0   0
+    0   2   0   7   3   0  17]
+ [  0   0   0   0   0   0   0   0   1   2   2   3   5   7   0   2   0   0
+    0   0   0   4   5   0  15]
+ [  0   0   0   0   0   0   0   0   0   3   1   6   7   2   0   2   3   0
+    0   0   0   8   6   0  16]
+ [  0   0   0   0   0   0   0   0   0   0   4   3   9   3   0   1   0   0
+    0   2   0  18  11   0  45]
+ [ 27  10   0   4   0   0   0  10   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   9   0]
+ [  0   0   0   0   0   0   0   0   0   1   1   1   2   2   1   1   1   1
+    0   3   1  12   6   0  43]]
+2025-11-05 13:35:18,588 - INFO - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.41      0.58      0.48       202
+           1       0.15      0.09      0.11        64
+           2       0.56      0.09      0.15        58
+           3       0.10      0.17      0.13        40
+           4       0.36      0.39      0.38        51
+           5       0.48      0.22      0.30        51
+           6       1.00      1.00      1.00        30
+           7       0.23      0.17      0.20        99
+           8       0.89      0.44      0.59        36
+           9       0.12      0.11      0.12        45
+          10       0.02      0.03      0.02        32
+          11       0.12      0.17      0.15        40
+          12       0.02      0.05      0.02        19
+          13       0.11      0.10      0.11        40
+          14       0.07      0.03      0.04        40
+          15       0.18      0.09      0.12        54
+          16       0.00      0.00      0.00        45
+          17       0.00      0.00      0.00        29
+          18       0.21      0.15      0.17        61
+          19       0.18      0.05      0.08        39
+          20       0.00      0.00      0.00        46
+          21       0.11      0.15      0.12        54
+          22       0.22      0.11      0.15        96
+          23       0.10      0.15      0.12        62
+          24       0.18      0.57      0.27        76
+
+    accuracy                           0.24      1409
+   macro avg       0.23      0.20      0.19      1409
+weighted avg       0.25      0.24      0.22      1409
+
+2025-11-05 13:35:18,680 - INFO - Failed to plot ROC for best model.
+2025-11-05 13:35:18,776 - INFO - Best model saved.
+2025-11-05 13:35:18,776 - INFO - Starting hyperparameter tuning for RandomForest...
+2025-11-05 13:35:30,852 - INFO - Best params: {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 200} | Best score: 0.8612
+2025-11-05 13:35:32,183 - INFO - Tuned model test AUC (multi-class, ovr): 0.8328
+2025-11-05 13:35:44,732 - INFO - ROC curve plotted and saved as roc_tuned_rf.png
+2025-11-05 13:35:44,798 - INFO - Hyperparameter tuning completed and model saved.
+=======
+=======
+>>>>>>> 60fde6a5 (Initial upload for Customer SIM Churn Prediction project)
+2025-11-05 12:58:14,960 - INFO - STOCK_MARKET instance initialized.
+2025-11-05 12:58:14,996 - INFO - Data Loaded Successfully: (7043, 22)
+2025-11-05 12:58:14,996 - INFO - Data info logged.
+2025-11-05 12:58:15,006 - INFO - Integer columns: ['SeniorCitizen', 'tenure', 'sim']
+2025-11-05 12:58:15,006 - INFO - Float columns: ['MonthlyCharges', 'TotalCharges']
+2025-11-05 12:58:15,006 - INFO - Object columns: ['customerID', 'gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'Churn']
+2025-11-05 12:58:15,052 - INFO - Starting Cardinality Analysis...
+2025-11-05 12:58:15,072 - INFO - Cardinality Analysis Summary:
+2025-11-05 12:58:15,088 - INFO - 
+         Column Name Data Type  Unique Values  Missing Values  Unique Ratio (%)   Cardinality Level Possible ID Column
+0         customerID    object           7043               0            100.00    High Cardinality                Yes
+19      TotalCharges   float64           6530              11             92.72    High Cardinality                 No
+18    MonthlyCharges   float64           1585               0             22.50  Medium Cardinality                 No
+5             tenure     int64             73               0              1.04     Low Cardinality                 No
+17     PaymentMethod    object              4               0              0.06     Low Cardinality                 No
+21               sim     int64              4               0              0.06     Low Cardinality                 No
+14   StreamingMovies    object              3               0              0.04     Low Cardinality                 No
+13       StreamingTV    object              3               0              0.04     Low Cardinality                 No
+11  DeviceProtection    object              3               0              0.04     Low Cardinality                 No
+12       TechSupport    object              3               0              0.04     Low Cardinality                 No
+7      MultipleLines    object              3               0              0.04     Low Cardinality                 No
+8    InternetService    object              3               0              0.04     Low Cardinality                 No
+9     OnlineSecurity    object              3               0              0.04     Low Cardinality                 No
+10      OnlineBackup    object              3               0              0.04     Low Cardinality                 No
+15          Contract    object              3               0              0.04     Low Cardinality                 No
+3            Partner    object              2               0              0.03     Low Cardinality                 No
+2      SeniorCitizen     int64              2               0              0.03     Low Cardinality                 No
+1             gender    object              2               0              0.03     Low Cardinality                 No
+4         Dependents    object              2               0              0.03     Low Cardinality                 No
+6       PhoneService    object              2               0              0.03     Low Cardinality                 No
+16  PaperlessBilling    object              2               0              0.03     Low Cardinality                 No
+20             Churn    object              2               0              0.03     Low Cardinality                 No
+2025-11-05 12:58:24,871 - INFO - Bar plot saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Cardinality_Ratio_Per_Feature.jpeg
+2025-11-05 12:58:26,297 - INFO - Pie chart saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Proportion_of_Cardinality_Levels.jpeg
+2025-11-05 12:58:28,738 - INFO - Heatmap saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Heatmap_of_Cardinality_Ratios.jpeg
+2025-11-05 12:58:28,739 - INFO - High Cardinality Columns (2): ['customerID', 'TotalCharges']
+2025-11-05 12:58:28,740 - INFO - Medium Cardinality Columns (1): ['MonthlyCharges']
+2025-11-05 12:58:28,740 - INFO - Low Cardinality Columns (19): ['tenure', 'PaymentMethod', 'sim', 'StreamingMovies', 'StreamingTV', 'DeviceProtection', 'TechSupport', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'Contract', 'Partner', 'SeniorCitizen', 'gender', 'Dependents', 'PhoneService', 'PaperlessBilling', 'Churn']
+2025-11-05 12:58:28,740 - INFO - Cardinality Analysis Completed Successfully.
+2025-11-05 12:58:33,137 - INFO - Split done: X_train (5634, 21), X_test (1409, 21)
+2025-11-05 12:58:33,166 - INFO - Missing value feature engineering done.
+2025-11-05 12:58:33,237 - INFO - Encoding completed.
+2025-11-05 12:58:33,289 - INFO - Variable transformations applied. New X_train shape: (5634, 134)
+2025-11-05 12:58:33,346 - INFO - Outlier report: {'SeniorCitizen': 906, 'tenure': 0, 'Contract': 0, 'MonthlyCharges': 0, 'TotalCharges': 0, 'sim': 0, 'TotalCharges_FE_median': 0, 'TotalCharges_FE_mean': 0, 'TotalCharges_FE_random': 0, 'gender_Male': 0, 'Partner_Yes': 0, 'Dependents_Yes': 0, 'PhoneService_Yes': 552, 'MultipleLines_No phone service': 552, 'MultipleLines_Yes': 0, 'InternetService_Fiber optic': 0, 'InternetService_No': 1214, 'OnlineSecurity_No internet service': 1214, 'OnlineSecurity_Yes': 0, 'OnlineBackup_No internet service': 1214, 'OnlineBackup_Yes': 0, 'DeviceProtection_No internet service': 1214, 'DeviceProtection_Yes': 0, 'TechSupport_No internet service': 1214, 'TechSupport_Yes': 0, 'StreamingTV_No internet service': 1214, 'StreamingTV_Yes': 0, 'StreamingMovies_No internet service': 1214, 'StreamingMovies_Yes': 0, 'PaperlessBilling_Yes': 0, 'PaymentMethod_Credit card (automatic)': 1227, 'PaymentMethod_Electronic check': 0, 'PaymentMethod_Mailed check': 1282}
+2025-11-05 12:58:35,292 - INFO - Saved outliers_before.png
+2025-11-05 12:58:35,396 - INFO - Outliers capped by quantiles.
+2025-11-05 12:58:38,727 - INFO - Saved outliers_after.png
+2025-11-05 12:58:38,727 - INFO - Starting Filter Techniques for Feature Selection.
+2025-11-05 12:58:38,746 - INFO - Filter Techniques Completed Successfully
+2025-11-05 12:58:38,749 - INFO - T-Test value: 972.1270465547466
+2025-11-05 12:58:38,749 - INFO - F-Test value: 1.4843908412710738
+2025-11-05 12:58:38,755 - INFO - Chi-Square value: 732.309589667794
+2025-11-05 12:58:38,756 - INFO - ANOVA F-statistic: 888020.1501115889
+2025-11-05 12:58:39,287 - INFO - Mutual Information Scores:
+                  Feature  Mutual_Information
+0                  tenure            0.835111
+1          MonthlyCharges            0.024220
+2            TotalCharges            0.431992
+3                     sim            0.000970
+4  TotalCharges_FE_median            0.417038
+5    TotalCharges_FE_mean            0.426535
+6  TotalCharges_FE_random            0.414456
+7             gender_Male            0.002137
+8             Partner_Yes            0.086098
+2025-11-05 12:58:39,287 - INFO - All Statistical Tests completed.
+2025-11-05 12:58:41,934 - INFO - Saved t_test_distribution.png
+2025-11-05 12:58:44,414 - INFO - Saved f_test_comparison.png
+2025-11-05 12:58:47,584 - INFO - Saved chi2_contingency.png
+2025-11-05 12:58:50,052 - INFO - Saved anova_groups.png
+2025-11-05 12:58:52,649 - INFO - Saved mutual_info.png
+2025-11-05 12:58:52,653 - INFO - Training_data shape : (5634, 11)
+2025-11-05 12:58:52,653 - INFO - Testing_data shape : (1409, 11)
+2025-11-05 12:58:52,653 - INFO - Before Balancing
+2025-11-05 12:58:52,739 - INFO - After Balancing
+2025-11-05 12:58:52,739 - INFO - Before Scaling
+2025-11-05 12:58:52,759 - INFO - Feature scaling completed.
+2025-11-05 12:58:52,763 - INFO - Starting model training process...
+2025-11-05 12:58:52,971 - INFO - Training KNN ...
+2025-11-05 12:58:53,207 - INFO - KNN -> Accuracy: 0.1760 | AUC: n/a
+2025-11-05 12:58:53,207 - INFO - Training NaiveBayes ...
+2025-11-05 12:58:53,233 - INFO - NaiveBayes -> Accuracy: 0.1718 | AUC: n/a
+2025-11-05 12:58:53,233 - INFO - Training LogisticRegression ...
+2025-11-05 12:58:55,144 - INFO - LogisticRegression -> Accuracy: 0.2307 | AUC: n/a
+2025-11-05 12:58:55,144 - INFO - Training DecisionTree ...
+2025-11-05 12:58:55,179 - INFO - DecisionTree -> Accuracy: 0.2143 | AUC: n/a
+2025-11-05 12:58:55,179 - INFO - Training RandomForest ...
+2025-11-05 12:58:57,467 - INFO - RandomForest -> Accuracy: 0.2193 | AUC: n/a
+2025-11-05 12:58:57,467 - INFO - Training AdaBoost ...
+2025-11-05 12:58:59,821 - INFO - AdaBoost -> Accuracy: 0.0880 | AUC: n/a
+2025-11-05 12:58:59,823 - INFO - Training GradientBoosting ...
+2025-11-05 13:00:07,839 - INFO - GradientBoosting -> Accuracy: 0.2385 | AUC: n/a
+2025-11-05 13:00:07,839 - INFO - Training SVM ...
+2025-11-05 13:35:07,313 - INFO - SVM -> Accuracy: 0.2200 | AUC: n/a
+2025-11-05 13:35:07,313 - INFO - Training XGBoost ...
+2025-11-05 13:35:18,454 - INFO - XGBoost -> Accuracy: 0.2179 | AUC: n/a
+2025-11-05 13:35:18,454 - INFO - All models trained successfully.
+2025-11-05 13:35:18,454 - INFO - Selecting the best model...
+2025-11-05 13:35:18,457 - INFO - Best model: GradientBoosting | AUC: 0.0000 | Accuracy: 0.2385
+2025-11-05 13:35:18,588 - INFO - Test Accuracy: 0.2385
+2025-11-05 13:35:18,588 - INFO - Test AUC: N/A
+2025-11-05 13:35:18,588 - INFO - Confusion Matrix:
+[[118   5   0  13   0   0   0  26   0   0   0   0   0   0   0   0   0   0
+    7   0   0   0   0  33   0]
+ [ 21   6   0  11   0   0   0   9   0   0   0   0   0   0   0   0   0   0
+    6   0   0   0   0  11   0]
+ [ 19   9   5   8   5   1   0   3   0   0   0   0   0   0   0   0   0   0
+    5   0   0   0   0   3   0]
+ [ 13   2   3   7   9   4   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [ 12   0   0  10  20   7   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [ 11   0   0   6  21  11   0   0   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   0   0]
+ [  0   0   0   0   0   0  30   0   0   0   0   0   0   0   0   0   0   0
+    0   0   0   0   0   0   0]
+ [ 39   4   1   6   0   0   0  17   0   0   0   0   0   0   0   0   0   0
+    8   0   0   0   0  24   0]
+ [  0   0   0   0   0   0   0   0  16   0   2   3   3   1   1   2   0   0
+    0   0   0   4   0   0   4]
+ [  0   0   0   0   0   0   0   0   0   5   6   7   2   2   3   5   0   1
+    0   1   0   3   3   0   7]
+ [  0   0   0   0   0   0   0   0   0   2   1   4   3   2   5   0   0   0
+    0   0   0   2   0   0  13]
+ [  0   0   0   0   0   0   0   0   0   5   5   7   8   1   1   2   0   0
+    0   0   0   3   0   0   8]
+ [  0   0   0   0   0   0   0   0   0   2   2   4   1   2   0   0   0   0
+    0   1   0   0   1   0   6]
+ [  0   0   0   0   0   0   0   0   0   3  14   3   3   4   0   0   0   0
+    0   0   0   1   3   0   9]
+ [  0   0   0   0   0   0   0   0   0   6   5   4   3   1   1   2   0   0
+    0   1   0   4   2   0  11]
+ [  0   0   0   0   0   0   0   0   0   4   2   5   9   3   1   5   1   0
+    0   0   0   4   4   0  16]
+ [  0   0   0   0   0   0   0   0   0   4   3   5   4   3   0   3   0   0
+    0   1   0   3   4   0  15]
+ [  0   0   0   0   0   0   0   0   1   3   3   1   0   2   1   1   0   0
+    0   0   0   1   3   0  13]
+ [ 25   5   0   6   0   0   0   9   0   0   0   0   0   0   0   0   0   0
+    9   0   0   0   0   7   0]
+ [  0   0   0   0   0   0   0   0   0   1   2   0   4   1   0   2   0   0
+    0   2   0   7   3   0  17]
+ [  0   0   0   0   0   0   0   0   1   2   2   3   5   7   0   2   0   0
+    0   0   0   4   5   0  15]
+ [  0   0   0   0   0   0   0   0   0   3   1   6   7   2   0   2   3   0
+    0   0   0   8   6   0  16]
+ [  0   0   0   0   0   0   0   0   0   0   4   3   9   3   0   1   0   0
+    0   2   0  18  11   0  45]
+ [ 27  10   0   4   0   0   0  10   0   0   0   0   0   0   0   0   0   0
+    2   0   0   0   0   9   0]
+ [  0   0   0   0   0   0   0   0   0   1   1   1   2   2   1   1   1   1
+    0   3   1  12   6   0  43]]
+2025-11-05 13:35:18,588 - INFO - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.41      0.58      0.48       202
+           1       0.15      0.09      0.11        64
+           2       0.56      0.09      0.15        58
+           3       0.10      0.17      0.13        40
+           4       0.36      0.39      0.38        51
+           5       0.48      0.22      0.30        51
+           6       1.00      1.00      1.00        30
+           7       0.23      0.17      0.20        99
+           8       0.89      0.44      0.59        36
+           9       0.12      0.11      0.12        45
+          10       0.02      0.03      0.02        32
+          11       0.12      0.17      0.15        40
+          12       0.02      0.05      0.02        19
+          13       0.11      0.10      0.11        40
+          14       0.07      0.03      0.04        40
+          15       0.18      0.09      0.12        54
+          16       0.00      0.00      0.00        45
+          17       0.00      0.00      0.00        29
+          18       0.21      0.15      0.17        61
+          19       0.18      0.05      0.08        39
+          20       0.00      0.00      0.00        46
+          21       0.11      0.15      0.12        54
+          22       0.22      0.11      0.15        96
+          23       0.10      0.15      0.12        62
+          24       0.18      0.57      0.27        76
+
+    accuracy                           0.24      1409
+   macro avg       0.23      0.20      0.19      1409
+weighted avg       0.25      0.24      0.22      1409
+
+2025-11-05 13:35:18,680 - INFO - Failed to plot ROC for best model.
+2025-11-05 13:35:18,776 - INFO - Best model saved.
+2025-11-05 13:35:18,776 - INFO - Starting hyperparameter tuning for RandomForest...
+2025-11-05 13:35:30,852 - INFO - Best params: {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 200} | Best score: 0.8612
+2025-11-05 13:35:32,183 - INFO - Tuned model test AUC (multi-class, ovr): 0.8328
+2025-11-05 13:35:44,732 - INFO - ROC curve plotted and saved as roc_tuned_rf.png
+2025-11-05 13:35:44,798 - INFO - Hyperparameter tuning completed and model saved.
+<<<<<<< HEAD
+>>>>>>> 2a5059e1 (Initial upload for Customer SIM Churn Prediction project)
+=======
+>>>>>>> 60fde6a5 (Initial upload for Customer SIM Churn Prediction project)

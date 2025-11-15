@@ -1,0 +1,223 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+2025-11-06 14:14:21,493 - INFO - STOCK_MARKET instance initialized.
+2025-11-06 14:14:21,522 - INFO - Data Loaded Successfully: (7043, 22)
+2025-11-06 14:14:21,522 - INFO - Data info logged.
+2025-11-06 14:14:21,539 - INFO - Integer columns: ['SeniorCitizen', 'tenure', 'sim']
+2025-11-06 14:14:21,539 - INFO - Float columns: ['MonthlyCharges', 'TotalCharges']
+2025-11-06 14:14:21,539 - INFO - Object columns: ['customerID', 'gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'Churn']
+2025-11-06 14:14:21,586 - INFO - Starting Cardinality Analysis...
+2025-11-06 14:14:21,607 - INFO - Cardinality Analysis Summary:
+2025-11-06 14:14:21,616 - INFO - 
+         Column Name Data Type  Unique Values  Missing Values  Unique Ratio (%)   Cardinality Level Possible ID Column
+0         customerID    object           7043               0            100.00    High Cardinality                Yes
+19      TotalCharges   float64           6530              11             92.72    High Cardinality                 No
+18    MonthlyCharges   float64           1585               0             22.50  Medium Cardinality                 No
+5             tenure     int64             73               0              1.04     Low Cardinality                 No
+17     PaymentMethod    object              4               0              0.06     Low Cardinality                 No
+21               sim     int64              4               0              0.06     Low Cardinality                 No
+14   StreamingMovies    object              3               0              0.04     Low Cardinality                 No
+13       StreamingTV    object              3               0              0.04     Low Cardinality                 No
+11  DeviceProtection    object              3               0              0.04     Low Cardinality                 No
+12       TechSupport    object              3               0              0.04     Low Cardinality                 No
+7      MultipleLines    object              3               0              0.04     Low Cardinality                 No
+8    InternetService    object              3               0              0.04     Low Cardinality                 No
+9     OnlineSecurity    object              3               0              0.04     Low Cardinality                 No
+10      OnlineBackup    object              3               0              0.04     Low Cardinality                 No
+15          Contract    object              3               0              0.04     Low Cardinality                 No
+3            Partner    object              2               0              0.03     Low Cardinality                 No
+2      SeniorCitizen     int64              2               0              0.03     Low Cardinality                 No
+1             gender    object              2               0              0.03     Low Cardinality                 No
+4         Dependents    object              2               0              0.03     Low Cardinality                 No
+6       PhoneService    object              2               0              0.03     Low Cardinality                 No
+16  PaperlessBilling    object              2               0              0.03     Low Cardinality                 No
+20             Churn    object              2               0              0.03     Low Cardinality                 No
+2025-11-06 14:14:27,752 - INFO - Bar plot saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Cardinality_Ratio_Per_Feature.jpeg
+2025-11-06 14:14:29,829 - INFO - Pie chart saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Proportion_of_Cardinality_Levels.jpeg
+2025-11-06 14:14:32,595 - INFO - Heatmap saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Heatmap_of_Cardinality_Ratios.jpeg
+2025-11-06 14:14:32,599 - INFO - High Cardinality Columns (2): ['customerID', 'TotalCharges']
+2025-11-06 14:14:32,602 - INFO - Medium Cardinality Columns (1): ['MonthlyCharges']
+2025-11-06 14:14:32,602 - INFO - Low Cardinality Columns (19): ['tenure', 'PaymentMethod', 'sim', 'StreamingMovies', 'StreamingTV', 'DeviceProtection', 'TechSupport', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'Contract', 'Partner', 'SeniorCitizen', 'gender', 'Dependents', 'PhoneService', 'PaperlessBilling', 'Churn']
+2025-11-06 14:14:32,602 - INFO - Cardinality Analysis Completed Successfully.
+2025-11-06 14:14:32,628 - INFO - Split done: X_train (5634, 20), X_test (1409, 20)
+2025-11-06 14:14:32,681 - INFO - Missing value feature engineering done.
+2025-11-06 14:14:32,751 - INFO - Encoding completed.
+2025-11-06 14:14:32,797 - INFO - Variable transformations applied. New X_train shape: (5634, 130)
+2025-11-06 14:14:32,856 - INFO - Outlier report: {'SeniorCitizen': 906, 'tenure': 0, 'Contract': 0, 'MonthlyCharges': 0, 'TotalCharges': 0, 'TotalCharges_FE_median': 0, 'TotalCharges_FE_mean': 0, 'TotalCharges_FE_random': 0, 'gender_Male': 0, 'Partner_Yes': 0, 'Dependents_Yes': 0, 'PhoneService_Yes': 552, 'MultipleLines_No phone service': 552, 'MultipleLines_Yes': 0, 'InternetService_Fiber optic': 0, 'InternetService_No': 1214, 'OnlineSecurity_No internet service': 1214, 'OnlineSecurity_Yes': 0, 'OnlineBackup_No internet service': 1214, 'OnlineBackup_Yes': 0, 'DeviceProtection_No internet service': 1214, 'DeviceProtection_Yes': 0, 'TechSupport_No internet service': 1214, 'TechSupport_Yes': 0, 'StreamingTV_No internet service': 1214, 'StreamingTV_Yes': 0, 'StreamingMovies_No internet service': 1214, 'StreamingMovies_Yes': 0, 'PaperlessBilling_Yes': 0, 'PaymentMethod_Credit card (automatic)': 1227, 'PaymentMethod_Electronic check': 0, 'PaymentMethod_Mailed check': 1282}
+2025-11-06 14:14:33,092 - INFO - Saved outliers_before.png
+2025-11-06 14:14:37,347 - INFO - Outliers capped by quantiles.
+2025-11-06 14:14:37,537 - INFO - Saved outliers_after.png
+2025-11-06 14:14:43,680 - INFO - Starting Filter Techniques for Feature Selection.
+2025-11-06 14:14:43,911 - INFO - Filter Techniques Completed Successfully
+2025-11-06 14:14:43,927 - INFO - T-Test value: 972.1270465547466
+2025-11-06 14:14:43,927 - INFO - F-Test value: 1.4843908412710738
+2025-11-06 14:14:43,937 - INFO - Chi-Square value: 732.309589667794
+2025-11-06 14:14:43,943 - INFO - ANOVA F-statistic: 888020.1501115889
+2025-11-06 14:14:49,655 - INFO - Mutual Information Scores:
+                                            Feature  Mutual_Information
+0                                            tenure            0.000000
+1                                    MonthlyCharges            0.007523
+2                                      TotalCharges            0.012802
+3                            TotalCharges_FE_median            0.000000
+4                              TotalCharges_FE_mean            0.005823
+..                                              ...                 ...
+292                    Exp_Sqrt_StreamingMovies_Yes            0.004191
+293                   Exp_Sqrt_PaperlessBilling_Yes            0.002691
+294  Exp_Sqrt_PaymentMethod_Credit card (automatic)            0.021061
+295         Exp_Sqrt_PaymentMethod_Electronic check            0.013321
+296             Exp_Sqrt_PaymentMethod_Mailed check            0.000000
+
+[297 rows x 2 columns]
+2025-11-06 14:14:49,655 - INFO - All Statistical Tests completed.
+2025-11-06 14:14:49,861 - INFO - Saved t_test_distribution.png
+2025-11-06 14:14:54,102 - INFO - Saved f_test_comparison.png
+2025-11-06 14:14:58,431 - INFO - Saved chi2_contingency.png
+2025-11-06 14:15:02,257 - INFO - Saved anova_groups.png
+2025-11-06 14:15:13,387 - INFO - Saved mutual_info.png
+2025-11-06 14:15:19,787 - INFO - Training_data shape : (5634, 299)
+2025-11-06 14:15:19,787 - INFO - Testing_data shape : (1409, 299)
+2025-11-06 14:15:19,787 - INFO - Before Balancing
+2025-11-06 14:15:21,947 - INFO - After Balancing
+2025-11-06 14:15:21,949 - INFO - Before Scaling
+2025-11-06 14:15:22,047 - INFO - Feature scaling completed.
+2025-11-06 14:15:22,102 - INFO - Starting model training process...
+2025-11-06 14:15:22,102 - INFO - Training KNN ...
+2025-11-06 14:15:22,299 - INFO - error from line no 622 because multi_class must be in ('ovo', 'ovr'):
+2025-11-06 14:15:22,299 - INFO - Selecting the best model...
+2025-11-06 14:15:22,299 - INFO - error from line no 644 because 'STOCK_MARKET' object has no attribute 'model_results':
+2025-11-06 14:15:22,299 - INFO - Starting hyperparameter tuning for RandomForest...
+2025-11-06 14:15:45,567 - INFO - Tuned RandomForest Best Parameters: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+2025-11-06 14:15:51,658 - INFO - Tuned RF Test Accuracy: 0.2328 | Test AUC: 0.49126076272938035
+2025-11-06 14:15:51,667 - INFO - Confusion Matrix:
+[[ 82  86  96  79]
+ [ 82  77  98  77]
+ [ 95  89  90  88]
+ [ 95  91 105  79]]
+2025-11-06 14:15:51,667 - INFO - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.23      0.24      0.24       343
+           1       0.22      0.23      0.23       334
+           2       0.23      0.25      0.24       362
+           3       0.24      0.21      0.23       370
+
+    accuracy                           0.23      1409
+   macro avg       0.23      0.23      0.23      1409
+weighted avg       0.23      0.23      0.23      1409
+
+2025-11-06 14:15:51,962 - INFO - ROC curve plotted and saved as roc_tuned_rf.png
+2025-11-06 14:15:57,447 - INFO - Hyperparameter tuning completed and best RandomForest model saved.
+=======
+=======
+>>>>>>> 60fde6a5 (Initial upload for Customer SIM Churn Prediction project)
+2025-11-06 14:14:21,493 - INFO - STOCK_MARKET instance initialized.
+2025-11-06 14:14:21,522 - INFO - Data Loaded Successfully: (7043, 22)
+2025-11-06 14:14:21,522 - INFO - Data info logged.
+2025-11-06 14:14:21,539 - INFO - Integer columns: ['SeniorCitizen', 'tenure', 'sim']
+2025-11-06 14:14:21,539 - INFO - Float columns: ['MonthlyCharges', 'TotalCharges']
+2025-11-06 14:14:21,539 - INFO - Object columns: ['customerID', 'gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'Churn']
+2025-11-06 14:14:21,586 - INFO - Starting Cardinality Analysis...
+2025-11-06 14:14:21,607 - INFO - Cardinality Analysis Summary:
+2025-11-06 14:14:21,616 - INFO - 
+         Column Name Data Type  Unique Values  Missing Values  Unique Ratio (%)   Cardinality Level Possible ID Column
+0         customerID    object           7043               0            100.00    High Cardinality                Yes
+19      TotalCharges   float64           6530              11             92.72    High Cardinality                 No
+18    MonthlyCharges   float64           1585               0             22.50  Medium Cardinality                 No
+5             tenure     int64             73               0              1.04     Low Cardinality                 No
+17     PaymentMethod    object              4               0              0.06     Low Cardinality                 No
+21               sim     int64              4               0              0.06     Low Cardinality                 No
+14   StreamingMovies    object              3               0              0.04     Low Cardinality                 No
+13       StreamingTV    object              3               0              0.04     Low Cardinality                 No
+11  DeviceProtection    object              3               0              0.04     Low Cardinality                 No
+12       TechSupport    object              3               0              0.04     Low Cardinality                 No
+7      MultipleLines    object              3               0              0.04     Low Cardinality                 No
+8    InternetService    object              3               0              0.04     Low Cardinality                 No
+9     OnlineSecurity    object              3               0              0.04     Low Cardinality                 No
+10      OnlineBackup    object              3               0              0.04     Low Cardinality                 No
+15          Contract    object              3               0              0.04     Low Cardinality                 No
+3            Partner    object              2               0              0.03     Low Cardinality                 No
+2      SeniorCitizen     int64              2               0              0.03     Low Cardinality                 No
+1             gender    object              2               0              0.03     Low Cardinality                 No
+4         Dependents    object              2               0              0.03     Low Cardinality                 No
+6       PhoneService    object              2               0              0.03     Low Cardinality                 No
+16  PaperlessBilling    object              2               0              0.03     Low Cardinality                 No
+20             Churn    object              2               0              0.03     Low Cardinality                 No
+2025-11-06 14:14:27,752 - INFO - Bar plot saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Cardinality_Ratio_Per_Feature.jpeg
+2025-11-06 14:14:29,829 - INFO - Pie chart saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Proportion_of_Cardinality_Levels.jpeg
+2025-11-06 14:14:32,595 - INFO - Heatmap saved at: C:\INTERNSHIP_VIHARATECH\INTERN_PR1\visualizations_JPEZ\Heatmap_of_Cardinality_Ratios.jpeg
+2025-11-06 14:14:32,599 - INFO - High Cardinality Columns (2): ['customerID', 'TotalCharges']
+2025-11-06 14:14:32,602 - INFO - Medium Cardinality Columns (1): ['MonthlyCharges']
+2025-11-06 14:14:32,602 - INFO - Low Cardinality Columns (19): ['tenure', 'PaymentMethod', 'sim', 'StreamingMovies', 'StreamingTV', 'DeviceProtection', 'TechSupport', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'Contract', 'Partner', 'SeniorCitizen', 'gender', 'Dependents', 'PhoneService', 'PaperlessBilling', 'Churn']
+2025-11-06 14:14:32,602 - INFO - Cardinality Analysis Completed Successfully.
+2025-11-06 14:14:32,628 - INFO - Split done: X_train (5634, 20), X_test (1409, 20)
+2025-11-06 14:14:32,681 - INFO - Missing value feature engineering done.
+2025-11-06 14:14:32,751 - INFO - Encoding completed.
+2025-11-06 14:14:32,797 - INFO - Variable transformations applied. New X_train shape: (5634, 130)
+2025-11-06 14:14:32,856 - INFO - Outlier report: {'SeniorCitizen': 906, 'tenure': 0, 'Contract': 0, 'MonthlyCharges': 0, 'TotalCharges': 0, 'TotalCharges_FE_median': 0, 'TotalCharges_FE_mean': 0, 'TotalCharges_FE_random': 0, 'gender_Male': 0, 'Partner_Yes': 0, 'Dependents_Yes': 0, 'PhoneService_Yes': 552, 'MultipleLines_No phone service': 552, 'MultipleLines_Yes': 0, 'InternetService_Fiber optic': 0, 'InternetService_No': 1214, 'OnlineSecurity_No internet service': 1214, 'OnlineSecurity_Yes': 0, 'OnlineBackup_No internet service': 1214, 'OnlineBackup_Yes': 0, 'DeviceProtection_No internet service': 1214, 'DeviceProtection_Yes': 0, 'TechSupport_No internet service': 1214, 'TechSupport_Yes': 0, 'StreamingTV_No internet service': 1214, 'StreamingTV_Yes': 0, 'StreamingMovies_No internet service': 1214, 'StreamingMovies_Yes': 0, 'PaperlessBilling_Yes': 0, 'PaymentMethod_Credit card (automatic)': 1227, 'PaymentMethod_Electronic check': 0, 'PaymentMethod_Mailed check': 1282}
+2025-11-06 14:14:33,092 - INFO - Saved outliers_before.png
+2025-11-06 14:14:37,347 - INFO - Outliers capped by quantiles.
+2025-11-06 14:14:37,537 - INFO - Saved outliers_after.png
+2025-11-06 14:14:43,680 - INFO - Starting Filter Techniques for Feature Selection.
+2025-11-06 14:14:43,911 - INFO - Filter Techniques Completed Successfully
+2025-11-06 14:14:43,927 - INFO - T-Test value: 972.1270465547466
+2025-11-06 14:14:43,927 - INFO - F-Test value: 1.4843908412710738
+2025-11-06 14:14:43,937 - INFO - Chi-Square value: 732.309589667794
+2025-11-06 14:14:43,943 - INFO - ANOVA F-statistic: 888020.1501115889
+2025-11-06 14:14:49,655 - INFO - Mutual Information Scores:
+                                            Feature  Mutual_Information
+0                                            tenure            0.000000
+1                                    MonthlyCharges            0.007523
+2                                      TotalCharges            0.012802
+3                            TotalCharges_FE_median            0.000000
+4                              TotalCharges_FE_mean            0.005823
+..                                              ...                 ...
+292                    Exp_Sqrt_StreamingMovies_Yes            0.004191
+293                   Exp_Sqrt_PaperlessBilling_Yes            0.002691
+294  Exp_Sqrt_PaymentMethod_Credit card (automatic)            0.021061
+295         Exp_Sqrt_PaymentMethod_Electronic check            0.013321
+296             Exp_Sqrt_PaymentMethod_Mailed check            0.000000
+
+[297 rows x 2 columns]
+2025-11-06 14:14:49,655 - INFO - All Statistical Tests completed.
+2025-11-06 14:14:49,861 - INFO - Saved t_test_distribution.png
+2025-11-06 14:14:54,102 - INFO - Saved f_test_comparison.png
+2025-11-06 14:14:58,431 - INFO - Saved chi2_contingency.png
+2025-11-06 14:15:02,257 - INFO - Saved anova_groups.png
+2025-11-06 14:15:13,387 - INFO - Saved mutual_info.png
+2025-11-06 14:15:19,787 - INFO - Training_data shape : (5634, 299)
+2025-11-06 14:15:19,787 - INFO - Testing_data shape : (1409, 299)
+2025-11-06 14:15:19,787 - INFO - Before Balancing
+2025-11-06 14:15:21,947 - INFO - After Balancing
+2025-11-06 14:15:21,949 - INFO - Before Scaling
+2025-11-06 14:15:22,047 - INFO - Feature scaling completed.
+2025-11-06 14:15:22,102 - INFO - Starting model training process...
+2025-11-06 14:15:22,102 - INFO - Training KNN ...
+2025-11-06 14:15:22,299 - INFO - error from line no 622 because multi_class must be in ('ovo', 'ovr'):
+2025-11-06 14:15:22,299 - INFO - Selecting the best model...
+2025-11-06 14:15:22,299 - INFO - error from line no 644 because 'STOCK_MARKET' object has no attribute 'model_results':
+2025-11-06 14:15:22,299 - INFO - Starting hyperparameter tuning for RandomForest...
+2025-11-06 14:15:45,567 - INFO - Tuned RandomForest Best Parameters: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+2025-11-06 14:15:51,658 - INFO - Tuned RF Test Accuracy: 0.2328 | Test AUC: 0.49126076272938035
+2025-11-06 14:15:51,667 - INFO - Confusion Matrix:
+[[ 82  86  96  79]
+ [ 82  77  98  77]
+ [ 95  89  90  88]
+ [ 95  91 105  79]]
+2025-11-06 14:15:51,667 - INFO - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.23      0.24      0.24       343
+           1       0.22      0.23      0.23       334
+           2       0.23      0.25      0.24       362
+           3       0.24      0.21      0.23       370
+
+    accuracy                           0.23      1409
+   macro avg       0.23      0.23      0.23      1409
+weighted avg       0.23      0.23      0.23      1409
+
+2025-11-06 14:15:51,962 - INFO - ROC curve plotted and saved as roc_tuned_rf.png
+2025-11-06 14:15:57,447 - INFO - Hyperparameter tuning completed and best RandomForest model saved.
+<<<<<<< HEAD
+>>>>>>> 2a5059e1 (Initial upload for Customer SIM Churn Prediction project)
+=======
+>>>>>>> 60fde6a5 (Initial upload for Customer SIM Churn Prediction project)
